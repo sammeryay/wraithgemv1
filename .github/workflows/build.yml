@@ -27,27 +27,32 @@ jobs:
 
       - name: Zip resource pack
         run: |
+          if [ ! -d resourcepack ]; then
+            echo "resourcepack/ folder is missing from the repo. Files in the repo root:"
+            ls -la
+            exit 1
+          fi
           cd resourcepack
-          zip -r ../RedeemedGem-ResourcePack.zip .
+          zip -r ../WraithGem-ResourcePack.zip .
           cd ..
-          sha1sum RedeemedGem-ResourcePack.zip
+          sha1sum WraithGem-ResourcePack.zip
 
       - name: Upload plugin jar
         uses: actions/upload-artifact@v4
         with:
-          name: WraithGem
-          path: target/RedeemedGem-*.jar
+          name: WraithGem-plugin
+          path: target/WraithGem-*.jar
 
       - name: Upload resource pack
         uses: actions/upload-artifact@v4
         with:
-          name: RedeemedGem-ResourcePack
-          path: RedeemedGem-ResourcePack.zip
+          name: WraithGem-ResourcePack
+          path: WraithGem-ResourcePack.zip
 
       - name: Publish release (tags only)
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
           files: |
-            target/RedeemedGem-*.jar
-            RedeemedGem-ResourcePack.zip
+            target/WraithGem-*.jar
+            WraithGem-ResourcePack.zip
